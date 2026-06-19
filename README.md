@@ -35,8 +35,8 @@ because you MUST set up some S3 storage. Or you will meet consequences in errors
 
 3. In dev environment you can run api server locally on your machine using host ports instead of docker ones.
 Which is one in, for example, "1999:27072"? First one is for host machine that runs docker compose.
-Second one is for docker network to use. You can also instead of IPs use container names!
+Second one is for docker network to use. You can also instead of IPs use container names (only in docker network btw)!
 That's why i set up them. Also it's just nicer to read after all.
 
 4. Please, PLEASE, before setting up .env file look up at altamino/api/helpers/config.py!
-There is always actual declaration what environment variables this whole set up needs.
+There is always actual declaration what environment variables this whole setup needs.

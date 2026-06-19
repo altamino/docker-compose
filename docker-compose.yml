@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
 
   mongo:
-    image: mongo:7
+    image: mongo:8
     ports:
       - "19873:27017"
     container_name: mongo
