@@ -1,1 +1,5 @@
 .env
+.dev.env
+*.env
+logs.txt
+.ruff_cache
