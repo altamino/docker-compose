@@ -4,16 +4,19 @@ services:
   api:
     image: ghcr.io/altamino/api:dev
     ports:
-      - "19871:8081"
+      - "127.0.0.1:19871:8081"
     env_file:
-      - .env 
+      - .env
+    volumes:
+          - ./fcm-service-account.json:/app/fcm-service-account.json:ro
     container_name: api
     restart: unless-stopped
+    
 
   websocket:
     image: ghcr.io/altamino/websocket:dev
     ports:
-      - "19872:8081"
+      - "127.0.0.1:19872:8081"
     env_file:
       - .env 
     container_name: websocket
@@ -22,7 +25,7 @@ services:
   mongo:
     image: mongo:7
     ports:
-      - "19873:27017"
+      - "127.0.0.1:19873:27017"
     container_name: mongo
     volumes: ["mongo_data:/data/db"]
     restart: unless-stopped
@@ -36,14 +39,14 @@ services:
     container_name: valkey
     restart: unless-stopped
     ports: 
-      - "19874:6379"
+      - "127.0.0.1:19874:6379"
 
   s3:
     image: docker.io/pgsty/silo:latest
     container_name: s3
     restart: unless-stopped
     ports:
-      - "19875:9000"
+      - "127.0.0.1:19875:9000"
 #      - "19876:9001" # comment after setup
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -54,4 +57,3 @@ services:
 
 volumes:
     mongo_data:
-  
