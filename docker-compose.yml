@@ -34,6 +34,37 @@ services:
         MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PSWD}
         MONGO_INITDB_DATABASE: admin
 
+  mongo-backup:
+    image: mongo:7
+    container_name: mongo-backup
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_USER=${MONGODB_USER}
+      - MONGODB_PSWD=${MONGODB_PSWD}
+    volumes:
+      - ./backups/mongo:/backups
+    entrypoint: >
+      bash -c '
+      echo "Mongo backup service started.";
+      while true; do
+        until mongosh --host mongo --username "$$MONGODB_USER" --password "$$MONGODB_PSWD" --authenticationDatabase admin --eval "db.adminCommand(\"ping\")" >/dev/null 2>&1; do
+          echo "Waiting for MongoDB to be ready...";
+          sleep 10;
+        done;
+
+        BACKUP_NAME="mongo-$$(date +%Y%m%d_%H%M%S).archive";
+        echo "Starting backup: $$BACKUP_NAME";
+        mongodump --host mongo --username "$$MONGODB_USER" --password "$$MONGODB_PSWD" --authenticationDatabase admin --archive="/backups/$$BACKUP_NAME" --gzip;
+        echo "Backup finished successfully.";
+
+        find /backups -type f -name "*.archive" -mtime +7 -delete;
+
+        sleep 86400;
+      done
+      '
+
   valkey:
     image: valkey/valkey
     container_name: valkey

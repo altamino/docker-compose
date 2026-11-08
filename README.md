@@ -18,6 +18,8 @@ A real-world example how to run AltAmino using Docker Compose.
 
 - running on 19873 port on host (localhost:19873)
 - running on 27017 in docker network (mongo:27017)
+- running helper "mongo-backup" that everyday making backup of database
+	- to restore database use command like this: ```docker exec -i mongo mongorestore --username="$MONGODB_USER" --password="$MONGODB_PSWD" --authenticationDatabase=admin --archive="/backups/mongo-YYYYMMDD_HHMMSS.archive" --gzip```
 
 ### valkey
 
