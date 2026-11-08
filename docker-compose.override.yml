@@ -1,0 +1,9 @@
+services:
+  api:
+    image: altamino-api:plus-no-coins-20261030-142241990e76
+  websocket:
+    image: altamino-websocket:livekit-20261104-6f29712aa291
+    env_file:
+      - .env
+      - livekit.env
+    command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8081", "--ws-max-size", "65536", "--ws-max-queue", "32", "--ws-ping-interval", "60", "--ws-ping-timeout", "20"]
